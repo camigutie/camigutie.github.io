@@ -1,0 +1,45 @@
+/* The interactive view. Colors and fonts come from the page's own variables. */
+#interactive{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,31%);height:calc(100vh - 69px);height:calc(100dvh - 69px);min-height:480px;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+#interactive[hidden]{display:none}
+#interactive button{font:inherit;color:inherit;cursor:pointer}
+.ix-view{position:relative;overflow:hidden;min-width:0;background:#e9f3fd}
+.ix-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.ix-view canvas.over{cursor:pointer}.ix-view canvas.drag{cursor:grabbing}
+#interactive .ix-labels button{position:absolute;left:0;top:0;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:7px 11px;font:500 16px/1.12 var(--serif);max-width:180px;transition:opacity .3s;will-change:transform}
+.ix-labels button::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot);margin-right:7px;box-shadow:0 0 0 1px #0002}
+#interactive .ix-labels button:hover,#interactive .ix-labels button.hot{border-color:var(--ink)}
+#interactive .ix-labels button.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.ix-tip{position:absolute;right:20px;bottom:16px;max-width:7.5em;text-align:right;font:italic 400 18px/1.3 var(--serif);pointer-events:none;transition:opacity .4s}
+.ix-tip.off{opacity:0}
+.ix-panel{min-width:0;border-left:1px solid var(--line);background:var(--white);padding:clamp(24px,3vw,44px);overflow:auto}
+.ix-panel h1,.ix-panel h2{font-size:clamp(30px,2.7vw,42px);letter-spacing:-.025em}
+.ix-first{display:block;font-size:.8em;margin-bottom:.7em}
+.ix-panel p{margin-top:16px}
+.ix-panel .ix-role{font-weight:600;margin-top:12px}
+.ix-panel .ix-when{color:var(--soft);font-size:15px;margin:0}
+.ix-panel .ix-lead{font:400 21px/1.42 var(--serif)}
+.ix-panel .ix-small{color:var(--soft);font-size:15px}
+.ix-nums{margin-top:24px;display:grid;gap:8px}
+.ix-nums div{display:flex;align-items:center;gap:14px;background:var(--stone);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.ix-nums dt{order:2;font-size:14px;line-height:1.35;color:var(--soft)}
+.ix-nums dd{flex:0 0 3.3em;font:400 34px/1 var(--serif);letter-spacing:-.04em;color:var(--plum);font-variant-numeric:lining-nums}
+.ix-panel ul{margin-top:22px;list-style:none}
+.ix-panel li{padding:11px 0;border-top:1px solid var(--line)}
+#interactive .ix-back{border:1px solid var(--line);background:none;border-radius:6px;padding:9px 14px;margin-bottom:24px;font-weight:500}
+#interactive .ix-back:hover{background:var(--stone)}
+.ix-go{display:inline-block;margin:20px 8px 0 0;background:var(--ink);color:var(--white);text-decoration:none;font-weight:500;padding:12px 18px;border-radius:6px}
+.ix-go:hover{background:var(--purple)}
+.ix-index{margin-top:26px;border-top:1px solid var(--line)}
+#interactive .ix-index button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;font-weight:500;display:flex;align-items:center;gap:11px}
+.ix-index i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #0002}
+#interactive .ix-index button:hover{color:var(--plum)}
+.ix-note{padding:32px var(--pad);font:400 21px/1.42 var(--serif)}
+@media(max-width:860px){
+  #interactive{display:block;height:auto;min-height:0}
+  .ix-view{height:min(112vw,72vh)}
+  .ix-tip{display:none}
+  #interactive .ix-labels button{font-size:12.5px;padding:7px 8px;max-width:none;white-space:nowrap}
+  .ix-labels button::before{width:8px;height:8px;margin-right:5px}
+  .ix-panel{border-left:0;border-top:1px solid var(--line);padding:24px var(--pad) 48px}
+}
+@media(prefers-reduced-motion:reduce){.ix-view *{transition:none!important}}

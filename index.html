@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camila Gutierrez</title>
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="description" content="Camila Gutierrez focuses on bringing new medicines to patients sooner through healthcare strategy and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --stone:#f3f1ee; --stone-2:#e6e2dd; --white:#fdfcfb;
+  --ink:#1d191e; --soft:#5e5660; --line:#d3cdc8;
+  /* the two dyes used on a tissue slide */
+  --purple:#38265f; --lilac:#d3c8ec; --plum:#69203f; --pink:#efc7d3;
+  --serif:"Newsreader",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+
+
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(40px,8vw,120px);align-items:center;padding-block:clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(46px,6.3vw,84px);line-height:.98;letter-spacing:-.035em}
+.focus{font:400 clamp(21px,2vw,26px)/1.5 var(--serif);margin-top:26px;max-width:25em}
+.mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.4C38 2.6 82 1.6 122 2.7c28 .8 52 1.6 77 .5-24 2.6-50 2.5-78 2.3C80 5.200 40 6 1.500 8.600z' fill='%23c4527c'/%3E%3C/svg%3E") 0 100%/100% .3em no-repeat;padding-bottom:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.drive .mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.4C38 2.6 82 1.6 122 2.7c28 .8 52 1.6 77 .5-24 2.6-50 2.5-78 2.3C80 5.200 40 6 1.500 8.600z' fill='%23efc7d3'/%3E%3C/svg%3E")}
+.creds{margin-top:22px;font-size:15px;color:var(--soft);max-width:33em}
+.see{position:relative;max-width:470px;width:100%;justify-self:end}
+.see img{display:block;width:100%;height:auto;aspect-ratio:1/1.06;object-fit:cover;object-position:50% 12%;border-radius:6px}
+.lens{position:absolute;left:-19%;bottom:-6%;width:47%;aspect-ratio:1;border-radius:50%;border:7px solid var(--ink);padding:0;background:#dcecfb;cursor:zoom-in;overflow:hidden;box-shadow:0 0 0 5px var(--stone)}
+.hint{position:absolute;right:124%;bottom:-7%;font:italic 400 21px/1.2 var(--serif);color:var(--plum);text-align:right;white-space:nowrap;transform:rotate(-3deg);cursor:pointer}
+.hint svg{position:absolute;left:calc(100% + 6px);bottom:4px;width:44px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lens canvas{display:block;width:100%;height:100%}
+
+.zoom{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.zoom a{display:block;text-decoration:none;padding:18px 18px 20px;border-left:1px solid var(--line);transition:background .25s}
+.zoom a:first-child{border-left:0}
+.zoom a.at{background:var(--lilac)}
+.zoom b{display:block;font:400 30px/1.1 var(--serif);letter-spacing:-.02em;color:var(--purple)}
+.zoom span{font-weight:500}
+
+.now{display:grid;grid-template-columns:1fr 3fr;gap:32px;padding-block:clamp(48px,6vw,80px)}
+.now h2{font-size:30px}
+.now ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.now strong{display:block;font-weight:600}
+.now li{color:var(--soft);font-size:16px}
+.now strong{color:var(--ink);font-size:17px}
+
+.big{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.03em}
+.work{padding-block:clamp(24px,3vw,40px) clamp(64px,8vw,112px)}
+.job{display:grid;grid-template-columns:1fr 2.2fr;gap:20px clamp(32px,4vw,56px);padding-block:44px;border-top:1px solid var(--line)}
+.job:first-of-type{margin-top:clamp(36px,5vw,64px)}
+.job:last-child{padding-bottom:0}
+.job h3{font-size:clamp(27px,2.5vw,34px);line-height:1.1}
+.job .role{margin-top:12px;font-weight:500}
+.job .when{color:var(--soft);font-size:15px}
+.job .what{max-width:38em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.nums div{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:22px clamp(10px,1.2vw,15px) 20px}
+.nums dd{order:-1;font:400 clamp(40px,4.7vw,62px)/1 var(--serif);letter-spacing:-.04em;color:var(--plum);font-variant-numeric:lining-nums}
+.nums dt{margin-top:10px;font-size:15px;line-height:1.4;color:var(--soft);max-width:15em}
+
+.drive{position:relative;background:var(--purple);color:var(--white);overflow:hidden}
+.drive canvas{position:absolute;inset:0 0 0 auto;width:44%;height:100%}
+.drive .wrap{position:relative;padding-block:clamp(72px,9vw,128px)}
+.drive .in{width:min(52%,620px)}
+.drive .k{color:var(--lilac);font-weight:500;margin-bottom:18px}
+.drive p{font-size:18px}
+.drive p.t{margin-top:18px;color:#eae4f5}
+.drive h2 + p.t{margin-top:30px}
+
+.comm{padding-block:clamp(64px,8vw,112px)}
+.comm .lead{margin-top:18px;max-width:34em;color:var(--soft);font-size:18px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.tile{border-radius:6px;padding:26px 26px 30px;display:flex;flex-direction:column;background:var(--stone-2)}
+.tile.a{background:var(--plum);color:var(--white)} .tile.b{background:var(--pink)}
+.tile h3{font-size:28px;line-height:1.12;min-height:2.24em}
+.tile .role{font-size:15px;font-weight:500;margin-top:14px}
+.tile .when{font-size:15px;opacity:.8}
+.tile ul{list-style:none;margin-top:26px}
+.tile li{padding-block:12px;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent);font-size:16px;line-height:1.45}
+
+.connect{background:var(--lilac)}
+.connect .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap;padding-block:clamp(64px,8vw,104px)}
+.connect h2{font-size:clamp(42px,6vw,78px)}
+.btns{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:grid;place-items:center;width:56px;height:56px;background:var(--ink);color:var(--white);text-decoration:none;border-radius:6px}
+.btn:hover{background:var(--purple)}
+.btn svg{width:26px;height:26px;fill:currentColor}
+.btn svg.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.addr{position:absolute;top:calc(100% + 10px);right:0;margin:0;font-size:15px;white-space:nowrap}
+footer{padding-block:22px;color:var(--soft);font-size:15px}
+
+/* title, role and list rows line up across the three cards */
+@media(min-width:901px){
+  .tiles{column-gap:16px;row-gap:0;grid-template-rows:repeat(3,auto)}
+  .tile{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+  .tile h3{min-height:0}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .hint{font-size:18px;bottom:-9%}
+  .tile{padding-inline:18px}
+  .tile li{font-size:15px;letter-spacing:-.005em}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:36px}
+  .see{justify-self:start;max-width:400px;width:84%;margin-left:14%;margin-bottom:56px}
+  .hint{right:auto;left:39%;bottom:auto;top:calc(100% + 12px);text-align:left;transform:rotate(-2deg)}
+  .hint svg{left:-50px;bottom:0;transform:scaleX(-1)}
+  .now,.job{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .tile h3{min-height:0}
+  .drive .in{width:100%}
+  .drive canvas{width:100%;opacity:.16}
+}
+@media(max-width:640px){
+  .connect .wrap{flex-direction:column;align-items:flex-start}
+  .addr{right:auto;left:0}
+  .see{margin-bottom:64px}
+  .hint{left:auto;right:0;top:calc(100% + 18px);font-size:18px}
+  .hint svg{left:-46px;bottom:6px;width:38px}
+  .zoom{grid-template-columns:1fr 1fr}
+  .zoom a:nth-child(3){border-left:0}
+  .zoom a:nth-child(n+3){border-top:1px solid var(--line)}
+  .now ul{grid-template-columns:1fr;gap:20px}
+  .nums{grid-template-columns:1fr;gap:10px}
+  .nums div{flex-direction:row;align-items:center;gap:16px;padding:16px 18px}
+  .nums dd{font-size:clamp(30px,9.4vw,42px);flex:0 0 3.35em}
+  .nums dt{font-size:14px;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Text and Interactive switch */
+.switch{display:flex;justify-content:flex-end;padding-block:12px}
+.switch div{display:flex;gap:3px;border:1px solid var(--ink);border-radius:8px;padding:3px}
+.switch button{border:0;background:none;color:inherit;font:500 15px/1.4 var(--sans);padding:8px 14px;border-radius:5px;cursor:pointer}
+.switch button:hover{background:var(--stone-2)}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.switch + main .hero{padding-top:clamp(20px,2.4vw,32px)}
+</style>
+<link rel="stylesheet" href="interactive/style.css">
+</head>
+<body>
+<div class="wrap switch"><div role="group" aria-label="Choose how to view this site"><button type="button" data-view="text" aria-pressed="true">Text</button><button type="button" data-view="interactive" aria-pressed="false">Interactive</button></div></div>
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Hi, I'm Camila Gutierrez</h1>
+        <p class="focus">I focus on bringing new <span class="mark">medicines to patients sooner</span> through healthcare strategy and AI.</p>
+        <p class="creds">Senior Associate, L.E.K. Consulting. University of Virginia graduate in biology, public health, and data science.</p>
+      </div>
+      <div class="see">
+        <img src="photo.jpg" alt="Camila Gutierrez, smiling, in a navy blazer" width="840" height="945">
+        <button class="lens" type="button" aria-label="Want to take a closer look? Tap here"><canvas id="lens"></canvas></button>
+        <span class="hint" aria-hidden="true">Want to take a closer look?<br>Tap here<svg viewBox="0 0 44 26"><path d="M2 21C15 25 30 21 40 7M31 9.500 40 6.500 42 16"/></svg></span>
+      </div>
+    </section>
+    <div class="zoom" aria-label="Zoom in on a section">
+      <a href="#work"><b>1</b><span>What I've done</span></a>
+      <a href="#drive"><b>2</b><span>What drives me</span></a>
+      <a href="#community"><b>3</b><span>Paying it forward</span></a>
+      <a href="#connect"><b>4</b><span>Let's connect</span></a>
+    </div>
+    <section class="now">
+      <h2>Right now</h2>
+      <ul>
+        <li><strong>Advising</strong>Growth strategy and due diligence for life sciences clients at L.E.K.</li>
+        <li><strong>Leading</strong>Women@LEK Boston, as Co-Head</li>
+        <li><strong>Building</strong>AI workflows and agents for the company-wide Healthcare Insights Center</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="work" id="work"><div class="wrap">
+    <h2 class="big">What I've done</h2>
+
+    <article class="job">
+      <div><h3>L.E.K. Consulting</h3><p class="role">Senior Associate, Life Sciences Strategy</p><p class="when">2025 to present, Boston</p></div>
+      <div>
+        <p class="what">Advise biopharma and healthcare services clients on growth strategy and due diligence. Selected by firm leadership to build company-wide analytics tools and publish research alongside the director in the Healthcare Insights Center.</p>
+        <dl class="nums">
+          <div><dt>corporate strategy projects and due diligences</dt><dd>12+</dd></div>
+          <div><dt>incremental annual revenue identified for a global diagnostics company</dt><dd>$500M</dd></div>
+          <div><dt>users of drug launch analytics tool across projects</dt><dd>60+</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="job">
+      <div><h3>Hispanic Alliance for Career Enhancement</h3><p class="role">Founder and Program Lead</p><p class="when">2023 to 2025, Chicago and remote</p></div>
+      <div>
+        <p class="what">Founded a national student consulting group, pitching a revamped college-readiness program to the nonprofit's <span style="white-space:nowrap">C-Suite</span>. Hired as its youngest employee, leading 30 students in an eight-week program sponsored by Deloitte.</p>
+        <dl class="nums">
+          <div><dt>students reached today</dt><dd>120+</dd></div>
+          <div><dt>cities and growing</dt><dd>4</dd></div>
+          <div><dt>in student stipends</dt><dd>$30K</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="job">
+      <div><h3>StartUp Health</h3><p class="role">Venture Fellow</p><p class="when">2024, New York and remote</p></div>
+      <div>
+        <p class="what">Sourced biotech startups across 10+ healthcare verticals. Built the database leadership used to compare valuations, forecasts, and market size.</p>
+        <dl class="nums">
+          <div><dt>biotech startups sourced</dt><dd>100+</dd></div>
+          <div><dt>in equity investment decisions informed</dt><dd>$300K+</dd></div>
+          <div><dt>workflows built, including AI agents and automation</dt><dd>2</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="job">
+      <div><h3>University of Virginia School of Medicine</h3><p class="role">Undergraduate Researcher</p><p class="when">2022 to 2023, Charlottesville</p></div>
+      <div>
+        <p class="what">Led research on combination chemotherapy and molecular genetics. Funded by Boehringer Ingelheim to complete a fellowship at Purdue's Comparative Oncology Center. Presented to Labcorp leadership.</p>
+        <dl class="nums">
+          <div><dt>treatment records modeled</dt><dd>70K</dd></div>
+          <div><dt>in research funding awarded</dt><dd>$8K</dd></div>
+          <div><dt>conference presentations</dt><dd>4</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div></section>
+
+  <section class="drive" id="drive"><canvas id="slide" aria-hidden="true"></canvas><div class="wrap"><div class="in">
+    <p class="k">What drives me</p>
+    <h2 class="big">Medicines should reach the people who need them, <span class="mark">sooner</span>.</h2>
+    <p class="t">Growing up, I was fascinated by the complexity and beauty of science. This evolved into conducting cancer research and studying carbon credit trading in Malaysia.</p>
+    <p class="t">Working closely with Spanish-speaking patients showed me that a treatment only helps once someone can access it. Now I work with biopharma and healthcare companies on closing gaps like that, so that what starts under a microscope <em>reaches the person waiting for it</em>.</p>
+  </div></div></section>
+
+  <section class="comm" id="community"><div class="wrap">
+    <h2 class="big">Paying it forward</h2>
+    <p class="lead">I believe in serving your community by improving access to resources that shape what you think is possible.</p>
+    <div class="tiles">
+      <article class="tile a"><h3>Women@LEK Boston</h3><div><p class="role">Co-Head</p><p class="when">2026 to present</p></div>
+        <ul><li>Lead 100+ member community supporting women's growth</li><li>Organize a nine-person executive team across committees</li><li>15+ events per year, including volunteering at a local women's shelter and a golf clinic</li></ul></article>
+      <article class="tile b"><h3>UVA Hospital Student Interpreter Service Initiative</h3><div><p class="role">Program Director</p><p class="when">2021 to 2025</p></div>
+        <ul><li>Led a 10-person team helping Spanish-speaking patients five days a week</li><li>Cut targeted missed appointments by ~25%, saving &gt;$150K a year</li><li>Supported clinical workflows for 2K+ inpatient visits and 11K+ reminder calls</li></ul></article>
+      <article class="tile"><h3>Girls Who Consult</h3><div><p class="role">Past Director of Technology, Alumni Advisory Board</p><p class="when">2024 to present</p></div>
+        <ul><li>Managed technology for 2.5K+ members across 200 universities</li><li>Designed a resource database used by 10K+ students</li><li>Enabled 500+ mentee applications and 100 pairings across &gt;35 firms</li></ul></article>
+    </div>
+  </div></section>
+
+  <section class="connect" id="connect"><div class="wrap">
+    <h2>Always looking to learn.<br>Let's connect!</h2>
+    <div class="btns">
+      <a class="btn" aria-label="LinkedIn" title="LinkedIn" href="https://linkedin.com/in/camila-ag" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM2.2 9h3.6v12H2.2zM8.3 9h3.4v1.7c.6-1 1.8-2 3.7-2 3.8 0 4.5 2.5 4.5 5.7V21h-3.6v-5.8c0-1.4 0-3.2-1.9-3.2s-2.3 1.5-2.3 3.1V21H8.3z"/></svg></a>
+      <a class="btn" id="mail" aria-label="Email Camila" title="camila.gutie15@gmail.com" href="mailto:camila.gutie15@gmail.com"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><path d="M3.2 6.5 12 13l8.8-6.5"/></svg></a>
+      <p class="addr" id="addr" role="status"></p>
+    </div>
+  </div></section>
+</main>
+<section id="interactive" aria-label="Interactive view" hidden></section>
+<footer><div class="wrap">© 2026 Camila Gutierrez</div></footer>
+
+<script>
+(function(){
+  // A made-up tissue slide: cells on a jittered grid, stained purple and pink.
+  var N=22, cells=[], seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var y=-N;y<=N;y++)for(var x=-N;x<=N;x++){
+    var c0=!x&&!y;
+    cells.push({x:c0?0:x+(y%2?.5:0)+(rnd()-.5)*.34,y:c0?0:y*.88+(rnd()-.5)*.34,r:c0?.5:.4+rnd()*.12,n:c0?.27:.13+rnd()*.12,a:rnd()*6.28,h:rnd(),c:c0});
+  }
+  function blob(g,x,y,r,a){
+    g.beginPath();
+    for(var i=0;i<=48;i++){var t=i/48*6.2832,q=r*(1+.05*Math.sin(2*t+a)+.05*Math.sin(3*t-a*2));
+      g[i?'lineTo':'moveTo'](x+Math.cos(t)*q,y+Math.sin(t)*q)}
+    g.closePath();
+  }
+  function tissue(g,w,h,s){
+    g.fillStyle='#38265f';g.fillRect(0,0,w,h);
+    cells.forEach(function(c){
+      var X=w/2+c.x*s,Y=h/2+c.y*s,R=c.r*s;
+      if(X<-R*1.3||Y<-R*1.3||X>w+R*1.3||Y>h+R*1.3)return;
+      blob(g,X,Y,R,c.a);
+      g.strokeStyle='rgba(211,200,236,.55)';g.lineWidth=1.2;g.stroke();
+      blob(g,X+(c.c?0:Math.cos(c.a)*R*.2),Y+(c.c?0:Math.sin(c.a)*R*.2),c.n*s,c.a*2);
+      g.fillStyle=c.h>.82?'#efc7d3':'rgba(211,200,236,.32)';g.fill();
+    });
+  }
+  function fit(c){var d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;var g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return [g,w,h]}
+
+  // The lens shows the molecule from the interactive view, and zooms to the part for each section.
+  // Pictures and numbers (center x, center y, how much of the full picture shows) come from tools/render-lens.js.
+  var PARTS=[['whole',0,0,1],['work',-0.2542,-0.2224,0.5854],['drive',0.8684,-0.5982,0.4593],['community',0.3466,0.2626,0.5161],['connect',-0.3552,0.4026,0.3545]];
+  var L=document.getElementById('lens'),S=document.getElementById('slide'),btn=document.querySelector('.lens');
+  var links=[].slice.call(document.querySelectorAll('.zoom a')),level=0,raf=0,G,cur=[0,0,0],from,to,t0,dip;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var pics=PARTS.map(function(p){var i=new Image();i.onload=paint;i.src='lens/'+p[0]+'.jpg';return i});
+  function paint(){
+    if(!G||!G[1])return;var g=G[0],w=G[1],z=Math.exp(cur[2]);
+    PARTS.forEach(function(p,i){
+      if(!pics[i].naturalWidth)return;
+      var half=i?p[3]:2,near=i?Math.hypot(cur[0]-p[1],cur[1]-p[2])/p[3]+Math.abs(cur[2]-Math.log(p[3])):0,size=half/z*w;
+      g.globalAlpha=Math.max(0,Math.min(1,1.25-near*2.2));
+      if(g.globalAlpha)g.drawImage(pics[i],w/2+(p[1]-cur[0])/z*w/2-size/2,G[2]/2+(p[2]-cur[1])/z*w/2-size/2,size,size);
+    });
+    g.globalAlpha=1;
+  }
+  function step(now){
+    var t=still?1:Math.min(1,Math.max(0,(now-t0)/950)),e=t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2;
+    cur=from.map(function(v,i){return v+(to[i]-v)*e});cur[2]=Math.min(0,cur[2]+Math.sin(Math.PI*e)*dip);
+    raf=t<1?requestAnimationFrame(step):0;paint();
+  }
+  function go(i){ // 0 is the whole molecule, 1 to 4 are the sections
+    if(i===level)return;var p=PARTS[i];dip=i&&level?.45:0;level=i;from=cur;to=[p[1],p[2],Math.log(p[3])];t0=performance.now();
+    links.forEach(function(a,j){a.classList.toggle('at',j===i-1)});btn.style.cursor=i<4?'zoom-in':'zoom-out';if(!raf)raf=requestAnimationFrame(step);
+  }
+  [btn,document.querySelector('.hint')].forEach(function(el){el.addEventListener('click',function(){go((level+1)%5)})});
+  links.forEach(function(a,i){a.addEventListener('mouseenter',function(){go(i+1)});a.addEventListener('focus',function(){go(i+1)});a.addEventListener('click',function(){setTimeout(go,1200,0)})});
+  // Off the boxes, the lens goes back to the whole molecule.
+  var row=document.querySelector('.zoom');
+  row.addEventListener('mouseleave',function(){go(0)});row.addEventListener('focusout',function(e){if(!row.contains(e.relatedTarget)&&!row.matches(':hover'))go(0)});
+  function size(){G=fit(L);paint();var s=fit(S);tissue(s[0],s[1],s[2],Math.max(90,s[1]*.24))}
+  size();btn.style.cursor='zoom-in';addEventListener('resize',size);
+  // Some browsers have no mail app set up, so a click also shows the address.
+  document.getElementById('mail').addEventListener('click',function(){document.getElementById('addr').textContent=this.title});
+
+})();
+</script>
+<script>
+(function(){
+  // Text and Interactive views. The 3D files load only when someone opens the interactive view.
+  var text=document.getElementById('top'),foot=document.querySelector('footer'),three=document.getElementById('interactive'),tabs=[].slice.call(document.querySelectorAll('.switch button')),loading;
+  function view(name){
+    var on=name==='interactive';if(three.hidden===!on)return;
+    text.hidden=foot.hidden=on;three.hidden=!on;scrollTo(0,0);
+    tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===name)});
+    if(!on)dispatchEvent(new Event('resize')); // redraw the lens and slide at their current size
+    else if(!loading){
+      three.innerHTML='<p class="ix-note">Loading the 3D view…</p>';
+      loading=import('./interactive/app.js').then(function(m){m.mount(three)}).catch(function(e){console.error(e);three.innerHTML='<p class="ix-note">Your browser can\'t show the 3D view. The text version has everything.</p>'});
+    }
+  }
+  function route(){view(location.hash==='#interactive'?'interactive':'text')}
+  tabs.forEach(function(b){b.addEventListener('click',function(){view(b.dataset.view);try{history.replaceState(null,'',b.dataset.view==='interactive'?'#interactive':location.pathname+location.search)}catch(e){}})});
+  addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
