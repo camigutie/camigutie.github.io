@@ -52,7 +52,7 @@ export function blob({ r = 1, seed = 1, bumps = 16, size = 0.42, melt = 0.16, st
 // Frosted (see = 0..1): things behind it show through, softened.
 export const skin = (see = 0, more = {}) => new THREE.MeshPhysicalMaterial({
   vertexColors: true, roughness: 0.56, metalness: 0, transmission: see, thickness: see ? 1.1 : 0, ior: 1.22, envMapIntensity: 0.4,
-  sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#fff4f4'), emissive: new THREE.Color('#ff9fc0'), emissiveIntensity: 0, userData: { glow: 0.16 }, ...more,
+  sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#fff8f0'), emissive: new THREE.Color('#ffc9a0'), emissiveIntensity: 0, userData: { glow: 0.16 }, ...more,
 });
 
 // Helix lying along the y axis, with base pairs that almost meet.

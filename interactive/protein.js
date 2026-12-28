@@ -4,8 +4,8 @@ import { THREE, blob, skin, helix, ligand, backdrop, softbox, unseen, ease } fro
 const V = (...a) => new THREE.Vector3(...a);
 
 // Each shade list runs from the creases to the raised parts.
-const P = { sky: ['#cfe6fb', '#e9f3fd', '#fff3ee'], glow: '#f3d9ee', lift: 1.5, light: 0.62, dna: ['#a59acd', '#a59acd', '#a59acd', '#a59acd'], ligand: '#eda93c',
-    rest: ['#dccff0', '#f0eafb', '#ffffff'], work: ['#f49abb', '#fdc5d8', '#fff1f5'], community: ['#cf5f9c', '#ea93be', '#fbd2e3'], tag: { work: '#fbb2ca', community: '#dd78ad' } };
+const P = { sky: ['#cfe6fb', '#e9f3fd', '#fff3ee'], glow: '#fce8da', lift: 1.5, light: 0.62, dna: ['#a59acd', '#a59acd', '#a59acd', '#a59acd'], ligand: '#eda93c',
+    rest: ['#dccff0', '#f0eafb', '#ffffff'], work: ['#ee9f70', '#f8c8a2', '#fef0e1'], community: ['#e98a80', '#f5b6ac', '#fde5de'], tag: { work: '#f5b78c', community: '#ef9f95' } };
 const shades = ([deep, mid, light]) => ({ deep, mid, light });
 
 export default function () {
