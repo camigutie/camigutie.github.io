@@ -13,8 +13,9 @@ Use the switch at the top right of the page.
 
 | Part of the molecule | Section |
 |---|---|
-| Protein subunits | What I've done, Paying it forward |
-| DNA | What drives me |
+| Protein subunit (apricot) | What I've done |
+| Protein subunit (salmon) | Paying it forward |
+| DNA (lavender) | What drives me |
 | Small molecule (gold) | Let's connect |
 
 To open the 3D view directly, go to [camigutie.github.io/#interactive](https://camigutie.github.io/#interactive).
